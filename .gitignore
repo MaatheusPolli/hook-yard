@@ -40,3 +40,6 @@ coverage/
 
 # Rascunho de post (não publicar código de post sem revisar)
 docs/post-linkedin.md
+
+# Documentação interna: não versionar
+docs/
