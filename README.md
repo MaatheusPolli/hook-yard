@@ -176,7 +176,7 @@ Os testes provam o comportamento **sob falha**, não só no caminho feliz:
 | `integration/shutdown.test.ts` | Fechar o worker durante um job lento espera a conclusão. |
 | `integration/api.test.ts` | Filtros, paginação, `/metrics`, health checks, erro 500 sem vazar detalhes. |
 
-Resultado atual: **74 testes**, cobertura de **~93% de linhas**.
+Última execução completa registrada (20/10/2026): **74/74 testes**. Cobertura de linhas: **93,38%** (18/10/2026).
 
 ### Carga (k6)
 
@@ -185,15 +185,7 @@ docker compose up -d
 pnpm load    # 500 req/s por 30s contra POST /webhooks/mercadolivre
 ```
 
-Resultado com o stack do `docker compose` (API, worker, Postgres e Redis na mesma máquina de 4 vCPUs, worker processando em paralelo):
-
-| Métrica | Valor |
-|---|---|
-| Taxa | 500 req/s por 30 s (15.001 requisições) |
-| Respostas 202 | 100% |
-| Mediana | 2,96 ms |
-| **p95** | **7,96 ms** (meta: < 50 ms) |
-| p99 | 36,5 ms |
+O script (`tests/load/receive.k6.js`) falha se o p95 passar de 50 ms. Ainda não há resultado de carga registrado neste repositório.
 
 ## Painel
 
@@ -239,10 +231,10 @@ hook-yard/
 
 ## Definition of Done
 
-- [x] p95 do `POST /webhooks` < 50 ms sob 500 req/s (7,96 ms — ver [Carga](#carga-k6)).
+- [ ] p95 do `POST /webhooks` < 50 ms sob 500 req/s (script pronto, ver [Carga](#carga-k6)).
 - [x] Testes provando retry, DLQ, idempotência e reprocessamento.
-- [x] `docker compose up` sobe tudo e o painel funciona.
-- [x] CI com Testcontainers (`.github/workflows/ci.yml`).
+- [ ] `docker compose up` sobe tudo e o painel funciona.
+- [ ] CI verde com Testcontainers (workflow em `.github/workflows/ci.yml`).
 - [ ] Post no LinkedIn com o diagrama do fluxo — rascunho em [`docs/post-linkedin.md`](docs/post-linkedin.md).
 
 ## Status
@@ -251,8 +243,9 @@ Implementado (API, worker e painel, 13 arquivos de teste).
 
 Pendências conhecidas:
 
-- benchmark k6 (meta: p95 < 50 ms a 500 req/s) publicado no README
-- CI verde com Testcontainers
+- executar o benchmark k6 (meta: p95 < 50 ms a 500 req/s) e registrar o resultado
+- validar `docker compose up` com o painel
+- confirmar o CI verde no GitHub
 
 ## Licença
 
